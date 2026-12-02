@@ -1,0 +1,24 @@
+[
+  {
+    "id": 1,
+    "tipo": "estudante",
+    "nome": "Ana Souza",
+    "email": "ana.souza@fatec.sp.gov.br",
+    "valor_inscricao": 80.0,
+    "ra": "1840482311001"
+  },
+  {
+    "id": 2,
+    "tipo": "profissional",
+    "nome": "Carlos Mendes",
+    "email": "carlos.mendes@empresa.com.br",
+    "valor_inscricao": 200.0
+  },
+  {
+    "id": 3,
+    "tipo": "palestrante",
+    "nome": "Profa. Beatriz Lima",
+    "email": "beatriz.lima@universidade.edu.br",
+    "valor_inscricao": 0.0
+  }
+]

@@ -1,0 +1,20 @@
+[
+  {
+    "id": 1,
+    "participante_id": 1,
+    "evento_id": 1,
+    "valor": 80.0
+  },
+  {
+    "id": 2,
+    "participante_id": 2,
+    "evento_id": 1,
+    "valor": 200.0
+  },
+  {
+    "id": 3,
+    "participante_id": 3,
+    "evento_id": 1,
+    "valor": 0.0
+  }
+]

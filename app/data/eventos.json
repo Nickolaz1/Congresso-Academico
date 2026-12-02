@@ -1,0 +1,14 @@
+[
+  {
+    "id": 1,
+    "nome": "Abertura: Engenharia de Software e IA",
+    "data": "2026-10-15",
+    "vagas": 50
+  },
+  {
+    "id": 2,
+    "nome": "Workshop de Arquitetura Orientada a Objetos",
+    "data": "2026-10-16",
+    "vagas": 30
+  }
+]
