@@ -1,0 +1,10 @@
+Prova final · Sistema completo em POO.pdf
+AGENTS.md
+SPEC.md
+docs/
+
+__pycache__/
+*.pyc
+.pytest_cache/
+.venv/
+venv/
