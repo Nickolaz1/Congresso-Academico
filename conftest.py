@@ -1,0 +1,1 @@
+# Arquivo vazio: faz o pytest reconhecer a raiz do projeto

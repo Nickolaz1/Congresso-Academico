@@ -1,0 +1,49 @@
+import pytest
+
+from app.models.evento import Evento
+from app.models.excecoes import DadoInvalidoError
+from app.models.inscricao import Inscricao
+from app.models.participante import (
+    Estudante, Palestrante, Participante, Profissional, criar_participante,
+)
+
+
+def test_participante_abstrato_nao_instancia():
+    with pytest.raises(TypeError):
+        Participante(None, "Ana", "ana@x.com")
+
+
+def test_rn01_valores_polimorficos():
+    assert Estudante(1, "Ana", "a@x.com", "123").valor_inscricao() == 80.0
+    assert Profissional(2, "Bia", "b@x.com").valor_inscricao() == 200.0
+    assert Palestrante(3, "Caio", "c@x.com").valor_inscricao() == 0.0
+
+
+@pytest.mark.parametrize("ra", ["", "   ", None])
+def test_rn02_estudante_exige_ra(ra):
+    with pytest.raises(DadoInvalidoError):
+        Estudante(1, "Ana", "a@x.com", ra)
+
+
+@pytest.mark.parametrize("vagas", [0, -5, "10", None, True])
+def test_rn03_evento_exige_vagas_positivas(vagas):
+    with pytest.raises(DadoInvalidoError):
+        Evento(1, "Congresso", "2026-12-10", vagas)
+
+
+def test_rn05_nome_e_email_validos():
+    with pytest.raises(DadoInvalidoError):
+        Profissional(1, "", "a@x.com")
+    with pytest.raises(DadoInvalidoError):
+        Profissional(1, "Bia", "sem-arroba")
+
+
+def test_criar_participante_tipo_invalido():
+    with pytest.raises(DadoInvalidoError):
+        criar_participante({"tipo": "visitante", "nome": "X", "email": "x@x.com"})
+
+
+def test_inscricao_valor_polimorfico():
+    evento = Evento(1, "Congresso", "2026-12-10", 50)
+    assert Inscricao(1, Estudante(1, "Ana", "a@x.com", "123"), evento).valor() == 80.0
+    assert Inscricao(2, Palestrante(2, "Caio", "c@x.com"), evento).valor() == 0.0
