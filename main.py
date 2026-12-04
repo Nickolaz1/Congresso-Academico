@@ -27,7 +27,10 @@ repo_participantes = RepositorioJson(diretorio_dados / "participantes.json")
 repo_eventos = RepositorioJson(diretorio_dados / "eventos.json")
 repo_inscricoes = RepositorioJson(diretorio_dados / "inscricoes.json")
 
-app.state.participante_controller = ParticipanteController(repo_participantes)
+app.state.participante_controller = ParticipanteController(
+    repo_participantes,
+    repo_inscricoes,
+)
 app.state.evento_controller = EventoController(repo_eventos)
 app.state.inscricao_controller = InscricaoController(
     repo_inscricoes,
