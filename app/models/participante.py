@@ -14,7 +14,7 @@ class Participante(ABC):
         return self._id
     
     @property
-    def nome(self) -> int | None:
+    def nome(self) -> str:
         return self._nome
     
     @nome.setter
@@ -24,7 +24,7 @@ class Participante(ABC):
         self._nome = valor.strip()
     
     @property
-    def email(self) -> int | None:
+    def email(self) -> str:
         return self._email
     
     @email.setter
@@ -37,9 +37,9 @@ class Participante(ABC):
     def valor_inscricao(self) -> float:
         ... 
     
-    def mostrar_dados(self) ->dict:
-        return{
-            'id': self,
+    def to_dict(self) -> dict[str, object]:
+        return {
+            'id': self._id,
             'tipo': self.TIPO,
             'nome': self._nome,
             'email': self._email,
@@ -68,13 +68,13 @@ class Estudante(Participante):
         return self.VALOR_INSCRICAO
         
         
-    def mostrar_dados(self) -> dict:
-        dados = super().mostrar_dados()
+    def to_dict(self) -> dict[str, object]:
+        dados = super().to_dict()
         dados['ra'] = self._ra
         return dados
 
 class Profissional(Participante):
-    TIPO = 'participante'
+    TIPO = 'profissional'
     VALOR_INSCRICAO = 200.0
     
     def valor_inscricao(self) -> float:
