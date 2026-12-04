@@ -1,3 +1,5 @@
+import json
+
 import pytest
 
 from app.models.evento import Evento
@@ -17,6 +19,22 @@ def test_rn01_valores_polimorficos():
     assert Estudante(1, "Ana", "a@x.com", "123").valor_inscricao() == 80.0
     assert Profissional(2, "Bia", "b@x.com").valor_inscricao() == 200.0
     assert Palestrante(3, "Caio", "c@x.com").valor_inscricao() == 0.0
+
+
+def test_participante_to_dict_e_serializavel_com_id_e_tipo():
+    estudante = Estudante(1, "Ana", "a@x.com", "123")
+    profissional = Profissional(2, "Bia", "b@x.com")
+
+    dados_estudante = estudante.to_dict()
+    dados_profissional = profissional.to_dict()
+
+    assert dados_estudante["id"] == 1
+    assert dados_estudante["tipo"] == "estudante"
+    assert dados_estudante["ra"] == "123"
+    assert dados_profissional["id"] == 2
+    assert dados_profissional["tipo"] == "profissional"
+    assert json.loads(json.dumps(dados_estudante)) == dados_estudante
+    assert json.loads(json.dumps(dados_profissional)) == dados_profissional
 
 
 @pytest.mark.parametrize("ra", ["", "   ", None])
