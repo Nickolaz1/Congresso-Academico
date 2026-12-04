@@ -125,3 +125,32 @@ def test_arrecadacao_evento_soma_valores_por_polimorfismo(tmp_path):
         "vagas_restantes": 0,
         "arrecadacao_total": 280.0,
     }
+
+
+def test_remover_participante_remove_inscricoes_associadas(tmp_path):
+    repo_participantes, repo_eventos, repo_inscricoes = _repositorios(tmp_path)
+    participantes = ParticipanteController(repo_participantes, repo_inscricoes)
+    evento = EventoController(repo_eventos).criar(
+        {"nome": "Congresso", "data": "2026-12-10", "vagas": 5}
+    )
+    estudante = participantes.criar(
+        {"tipo": "estudante", "nome": "Ana", "email": "ana@example.com", "ra": "123"}
+    )
+    profissional = participantes.criar(
+        {"tipo": "profissional", "nome": "Bia", "email": "bia@example.com"}
+    )
+    inscricoes = InscricaoController(
+        repo_inscricoes, repo_participantes, repo_eventos
+    )
+    inscricoes.criar(estudante["id"], evento["id"])
+    inscricoes.criar(profissional["id"], evento["id"])
+
+    participantes.remover(estudante["id"])
+
+    assert inscricoes.arrecadacao_evento(evento["id"]) == {
+        "evento_id": evento["id"],
+        "evento": "Congresso",
+        "total_inscritos": 1,
+        "vagas_restantes": 4,
+        "arrecadacao_total": 200.0,
+    }
