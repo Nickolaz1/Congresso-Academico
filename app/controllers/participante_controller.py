@@ -4,8 +4,11 @@ from app.models.participante import TIPOS_PARTICIPANTE, criar_participante
 
 
 class ParticipanteController:
-    def __init__(self, repo: Repositorio) -> None:
+    def __init__(
+        self, repo: Repositorio, repo_inscricoes: Repositorio | None = None
+    ) -> None:
         self._repo = repo
+        self._repo_inscricoes = repo_inscricoes
 
     def criar(self, dados: dict) -> dict:
         participante = criar_participante(dados)
@@ -66,3 +69,7 @@ class ParticipanteController:
             raise NaoEncontradoError(f"Participante com id {id} não encontrado.")
         if not self._repo.remover(id):
             raise NaoEncontradoError(f"Participante com id {id} não encontrado.")
+        if self._repo_inscricoes is not None:
+            for inscricao in self._repo_inscricoes.listar():
+                if inscricao.get("participante_id") == id:
+                    self._repo_inscricoes.remover(inscricao["id"])
